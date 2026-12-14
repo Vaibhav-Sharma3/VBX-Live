@@ -1,0 +1,19 @@
+VBX Live 1.3.1 - Custom install folder and drive selection for Windows.
+VBX Live 1.3 for Windows - 14 December 2026
+User-supplied VBX logo, new branding and per-user Windows installer. JTV Desktop 1.2 playback and account storage retained.
+
+JTV Desktop 1.2 for Windows • 14 December 2026
+Version 1.2 checks Jio playlists, handles stream alternatives on technical failures, fixes relative DASH paths, and reports playback failures without exposing session details. Changes include the stream, manifest and expiry adapters.
+Version 1.1 adds optional sign-in persistence using Windows current-user
+data protection, renewal handling, removal on sign-out and offline tests.
+An independent, unofficial port for personal use. No affiliation with Reliance or Jio.
+Source: https://github.com/F-e-n-y-x/JioTV-AndroidTV-
+main 106444088943c2915fa1cba50f6f234f6b47edc3 | Apache-2.0 | NOTICE retained
+Upstream copyright 2026 Ayush (F-e-n-y-x) and JTV contributors.
+The original Android font assets, logo, attribution and code licences are included.
+
+Changed from upstream: server/src/config.ts, jio/{http,auth,channels,epg,hdnea,stream,tokens}.ts and the manifest transformations in proxy/streamProxy.ts were selected, stripped of TypeScript annotations and adapted for the single-user Windows edition. Changes include imports, account-only channels, sign-in limits, removal of recovery services, bounded guide caching, redirects and error handling. The Win32 launcher, local service, player interface and packaging code are new. The application does not redistribute TV content. Your Jio account and supported playback rights are required.
+Upstream server/package.json lists MIT while repository LICENSE and NOTICE specify Apache 2.0. The full repository licence and notices are retained. New port code is supplied under Apache-2.0.
+HLS.js 1.6.16 • https://github.com/video-dev/hls.js
+Shaka Player 4.16.39 • https://github.com/shaka-project/shaka-player
+Both player distributions are included without modification from the npm tarballs in server/web/package-lock.json. Individual licences follow.
