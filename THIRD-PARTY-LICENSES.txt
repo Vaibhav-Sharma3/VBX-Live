@@ -1,0 +1,29 @@
+VBX Live 2.0.0 — Third-Party Licenses & Attribution
+====================================================
+
+1. JioTV-AndroidTV- (JTV)
+   Repository: https://github.com/F-e-n-y-x/JioTV-AndroidTV-
+   License: Apache License 2.0 (see licenses/LICENSE and licenses/NOTICE)
+   Copyright 2026 Ayush (F-e-n-y-x) and JTV contributors.
+   Used for adapted JioTV Live TV / EPG / Auth / Stream architecture and Anek font assets.
+
+2. JioTV-Go (jiotv_go)
+   Repository: https://github.com/JioTV-Go/jiotv_go
+   Used as architectural reference for JioTV active plans (/userservice/apis/v1/plans,
+   /apis/v2.1/plans/get), provider directory (/cnf/provider), provider catalog browsing
+   (/apis/browse/provider/{id}), and SVOD/provider stream playback parameters.
+
+3. HLS.js (v1.6.16)
+   Repository: https://github.com/video-dev/hls.js
+   License: Apache License 2.0 (see licenses/hls.js-1.6.16-LICENSE.txt)
+
+4. Shaka Player (v4.16.39)
+   Repository: https://github.com/shaka-project/shaka-player
+   License: Apache License 2.0 (see licenses/shaka-player-4.16.39-LICENSE.txt)
+
+5. Anek Latin & Anek Devanagari Fonts
+   License: SIL Open Font License 1.1 (see licenses/AnekLatin-OFL.txt & licenses/AnekDevanagari-OFL.txt)
+
+6. Node.js Runtime (v24.24.0 x64, bundled in installer/portable runtime\node.exe)
+   Repository: https://github.com/nodejs/node
+   License: MIT License (Copyright Node.js contributors).

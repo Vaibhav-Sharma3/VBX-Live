@@ -1,64 +1,275 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>VBX Live</title><link rel="icon" href="/vbx.png"><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>VBX Live</title>
+  <link rel="icon" href="/vbx.png">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/player.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
 <body>
-<svg width="0" height="0" class="sprites" aria-hidden="true"><defs>
-<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-7H9v7H3z"/></symbol>
-<symbol id="i-guide" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v5m10-5v5M3 11h18M7 15h3m4 0h3"/></symbol>
-<symbol id="i-find" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
-<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.2 6.5 7.2 1-5.2 5.1 1.2 7.2-6.4-3.4-6.4 3.4 1.2-7.2-5.2-5.1 7.2-1z"/></symbol>
-<symbol id="i-settings" viewBox="0 0 24 24"><path d="M3 6h11m4 0h3M3 12h3m4 0h11M3 18h9m4 0h5"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="14" cy="18" r="2"/></symbol>
-<symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
-<symbol id="i-play" viewBox="0 0 24 24"><path d="M6 3 21 12 6 21z" fill="currentColor"/></symbol>
-</defs></svg>
-<section id="welcome">
- <header class="brand"><img src="/vbx.png" alt="">VBX <span>Live</span></header>
- <main class="welcomeBody">
-  <div class="intro">
-   <div class="mini"><i></i> LIVE TV</div>
-   <h1>TV on your<br><em>own screen.</em></h1>
-   <p>Browse channels, follow the guide and save your favourites in one place.</p>
-   <div class="benefits"><span><svg><use href="#i-guide"/></svg>TV guide</span><span><svg><use href="#i-star"/></svg>Favourites</span></div>
-  </div>
-  <form id="login" autocomplete="off">
-   <h2 id="step">Sign in to watch</h2>
-   <p id="help">Use the mobile number linked to your Jio plan.</p>
-   <label id="digits" for="phone">Jio mobile number</label>
-   <div class="number" id="numBox"><strong>+91</strong><input id="phone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit number" autocomplete="off"></div>
-   <div class="number" id="codeBox" hidden><input id="code" aria-label="One-time password" type="text" inputmode="numeric" maxlength="8" placeholder="Enter OTP" autocomplete="one-time-code"></div>
-   <div id="message" role="alert"></div>
-   <label class="remember"><input type="checkbox" id="remember" checked> Keep me signed in on this PC</label>
-   <button id="next" type="submit" class="primary" disabled>Connecting…</button>
-   <button type="button" id="change" hidden>Change number or resend OTP</button>
-   <div class="privacy">This unofficial app sends your number and OTP to Jio. Windows protects saved sessions. Use Settings → Sign out to forget this login.</div>
-  </form>
- </main>
- <footer><span>VBX Live · Independent Windows port</span><button id="tryVideo" disabled><svg><use href="#i-play"/></svg>Test video without signing in</button><button class="legal">About &amp; licences</button></footer>
-</section>
-<section id="home" hidden>
- <header id="top">
-  <div class="title"><img src="/vbx.png" alt=""><h2 id="heading">VBX Live</h2><span id="summary">Loading channels…</span></div>
-  <nav><button id="live" class="chosen"><svg><use href="#i-home"/></svg>Live TV</button><button id="guide"><svg><use href="#i-guide"/></svg>Guide</button><button id="search"><svg><use href="#i-find"/></svg>Search</button><button id="settings"><svg><use href="#i-settings"/></svg>Settings</button></nav>
-  <div id="clock"></div>
- </header>
- <div id="findBar" hidden><input id="query" type="search" placeholder="Search by channel, number or language" autocomplete="off"><button id="clear">Clear</button></div>
- <main id="panes">
-  <aside id="categories"></aside><section id="channels" tabindex="0" aria-label="Channels"></section>
-  <section id="details"><div id="hero"><div id="art"></div><div id="caption"><b id="stationNo"></b><strong id="name"></strong><button id="like" aria-label="Favourite" title="Favourite (F)"><svg><use href="#i-star"/></svg></button></div></div>
-  <div id="info"></div><div id="programmes"></div></section>
- </main>
- <footer><span><b>Enter</b> Watch &nbsp; <b>↑ ↓</b> Browse &nbsp; <b>F</b> Favourite &nbsp; <b>/</b> Search &nbsp; <b>0–9</b> Channel</span><button id="reload">Refresh channels</button></footer>
-</section>
-<dialog id="prefs"><h2>Settings</h2><p>Changes apply to this laptop.</p><label>Channel language<select id="language"></select></label><label>Picture quality<select id="defaultQ"><option value="auto">Auto</option><option value="1080">1080p</option><option value="720">720p</option><option value="480">480p</option><option value="360">360p</option></select></label>
- <label>Appearance<select id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
- <button id="logout">Sign out</button> <button class="legal">About &amp; licences</button><button id="ok" class="primary">Done</button></dialog>
-<dialog id="about"><h2>VBX Live</h2><p>Windows edition 1.3.1 · Based on JTV by Ayush (F-e-n-y-x) and contributors. Independent of Jio. Your subscription, territory and device determine playback.</p><pre id="copy"></pre><button id="closeAbout" class="primary">Close</button></dialog>
-<section id="watch" hidden>
- <video id="video" controls playsinline autoplay></video>
- <header><button id="back"><svg><use href="#i-back"/></svg>Back</button><strong id="playing"></strong><div class="spacer"></div>
- <button id="prev" title="Previous channel">↑</button><button id="succeed" title="Next channel">↓</button>
- <select id="quality" aria-label="Video quality"></select><select id="audio" aria-label="Audio" hidden></select><button id="pip" title="Picture in picture">PiP</button><button id="full">Full screen</button></header>
- <div id="signal"><p id="notice" role="status"></p><button id="again" hidden>Try again</button></div>
-</section>
-<div id="toast" role="status" hidden></div>
-</body></html>
+  <svg width="0" height="0" class="sprites" aria-hidden="true">
+    <defs>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-7H9v7H3z"/></symbol>
+      <symbol id="i-tv" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M8 21h8M12 19v2"/></symbol>
+      <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 12h18M3 8h4M17 8h4M3 16h4M17 16h4"/></symbol>
+      <symbol id="i-series" viewBox="0 0 24 24"><rect x="3" y="5" width="15" height="12" rx="2"/><path d="M7 21h11a3 3 0 0 0 3-3V8"/></symbol>
+      <symbol id="i-ott" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></symbol>
+      <symbol id="i-sports" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></symbol>
+      <symbol id="i-kids" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1"/><circle cx="15" cy="10" r="1"/><path d="M8 14s1.5 2.5 4 2.5 4-2.5 4-2.5"/></symbol>
+      <symbol id="i-doc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M2 12h20M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+      <symbol id="i-guide" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v5m10-5v5M3 11h18M7 15h3m4 0h3"/></symbol>
+      <symbol id="i-find" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.2 6.5 7.2 1-5.2 5.1 1.2 7.2-6.4-3.4-6.4 3.4 1.2-7.2-5.2-5.1 7.2-1z"/></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><path d="M3 6h11m4 0h3M3 12h3m4 0h11M3 18h9m4 0h5"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="14" cy="18" r="2"/></symbol>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 3 21 12 6 21z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" fill="currentColor" stroke="none"/><rect x="14" y="4" width="4" height="16" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-vol" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
+      <symbol id="i-mute" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4zM22 9l-6 6M16 9l6 6"/></symbol>
+      <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+      <symbol id="i-subs" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 12h4m-4 4h6m2-4h4m-2 4h2"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
+      <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- Welcome / Login Screen -->
+  <section id="welcome">
+    <header class="brand">
+      <img src="/vbx.png" alt="VBX Live logo">
+      <div class="brandText">VBX <span>Live 2.2</span></div>
+    </header>
+    <main class="welcomeBody">
+      <div class="intro">
+        <div class="mini"><i></i> LIVE TV &amp; OTT ENTERTAINMENT</div>
+        <h1>Your TV &amp; OTT,<br><em>one unified screen.</em></h1>
+        <p>Stream Live TV, catch-up shows, movies, web series, and eligible OTT add-ons directly in one standalone Windows app.</p>
+        <div class="benefits">
+          <span><svg><use href="#i-tv"/></svg>Live TV &amp; 7-Day Guide</span>
+          <span><svg><use href="#i-ott"/></svg>OTT Add-ons</span>
+          <span><svg><use href="#i-clock"/></svg>Continue Watching</span>
+        </div>
+      </div>
+      <form id="login" autocomplete="off">
+        <h2 id="step">Sign in to watch</h2>
+        <p id="help">Enter the mobile number linked to your active Jio plan.</p>
+        <label id="digits" for="phone">Jio mobile number</label>
+        <div class="number" id="numBox">
+          <strong>+91</strong>
+          <input id="phone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit number" autocomplete="off">
+        </div>
+        <div class="number" id="codeBox" hidden>
+          <input id="code" aria-label="One-time password" type="text" inputmode="numeric" maxlength="8" placeholder="Enter OTP" autocomplete="one-time-code">
+        </div>
+        <div id="message" role="alert"></div>
+        <label class="remember"><input type="checkbox" id="remember" checked> Keep me signed in on this PC</label>
+        <button id="next" type="submit" class="primary" disabled>Connecting…</button>
+        <button type="button" id="change" hidden>Change number or resend OTP</button>
+        <div class="privacy">Your number and OTP are sent securely to Jio over HTTPS. Saved sessions use Windows DPAPI encryption and are never stored in plaintext.</div>
+      </form>
+    </main>
+    <footer>
+      <span>VBX Live 2.3.1 · Standalone Windows Edition</span>
+      <div class="row">
+        <button id="tryVideo" disabled><svg><use href="#i-play"/></svg>Test video without signing in</button>
+        <button class="legal">About &amp; licences</button>
+      </div>
+    </footer>
+  </section>
+
+  <!-- Main App Shell -->
+  <section id="app" hidden>
+    <aside id="sidebar" aria-label="Main navigation">
+      <button id="logoHome" class="logoBtn" title="Return to Home">
+        <img src="/vbx.png" alt="VBX Live">
+        <div><b>VBX Live</b><small>2.3.1</small></div>
+      </button>
+      <nav id="sideNav">
+        <button data-nav="home" class="chosen"><svg><use href="#i-home"/></svg><span>Home</span></button>
+        <button data-nav="live"><svg><use href="#i-tv"/></svg><span>Live TV</span></button>
+        <button data-nav="movies"><svg><use href="#i-film"/></svg><span>Movies</span></button>
+        <button data-nav="series"><svg><use href="#i-series"/></svg><span>Web Series</span></button>
+        <button data-nav="ott"><svg><use href="#i-ott"/></svg><span>OTT Add-ons</span></button>
+        <button data-nav="sports"><svg><use href="#i-sports"/></svg><span>Sports</span></button>
+        <button data-nav="kids"><svg><use href="#i-kids"/></svg><span>Kids</span></button>
+        <button data-nav="docs"><svg><use href="#i-doc"/></svg><span>Documentaries</span></button>
+        <button data-nav="videos"><svg><use href="#i-video"/></svg><span>Videos &amp; Extras</span></button>
+        <button data-nav="guide"><svg><use href="#i-guide"/></svg><span>TV Guide</span></button>
+        <button data-nav="search"><svg><use href="#i-find"/></svg><span>Search</span></button>
+        <div class="navSep"></div>
+        <button data-nav="downloads"><svg><use href="#i-download"/></svg><span>Downloads</span><em id="dlNavBadge" class="navBadge" hidden>0</em></button>
+        <button data-nav="continue"><svg><use href="#i-clock"/></svg><span>Continue Watching</span></button>
+        <button data-nav="watchlist"><svg><use href="#i-bookmark"/></svg><span>Watchlist</span></button>
+        <button data-nav="favorites"><svg><use href="#i-star"/></svg><span>Favourites</span></button>
+        <div class="navSep"></div>
+        <button data-nav="account"><svg><use href="#i-user"/></svg><span>My Account</span></button>
+        <button data-nav="settings"><svg><use href="#i-settings"/></svg><span>Settings</span></button>
+      </nav>
+    </aside>
+
+    <div id="shellMain">
+      <header id="topBar">
+        <button id="backBtn" class="iconBtn" hidden title="Go back"><svg><use href="#i-back"/></svg><span>Back</span></button>
+        <div class="searchWrap">
+          <svg class="searchIcon"><use href="#i-find"/></svg>
+          <input id="globalSearch" type="search" placeholder="Search channels, movies, series, documentaries, actors, OTT…" autocomplete="off">
+          <div id="searchSuggest" class="suggestBox" hidden></div>
+        </div>
+        <div id="syncBadge" class="pill" hidden>Indexing…</div>
+        <div id="clock" class="clock"></div>
+      </header>
+
+      <main id="viewport" tabindex="0">
+        <!-- Dynamic sections rendered cleanly by app.js -->
+        <div id="viewContainer"></div>
+      </main>
+    </div>
+  </section>
+
+  <!-- About & Licences Dialog -->
+  <dialog id="about">
+    <h2>VBX Live 2.3.1</h2>
+    <p>Windows 11 x64 Standalone Edition · Based on JTV (Apache-2.0) and open-source JioTV integrations. Independent of Reliance Jio. Playback and downloads depend on your active Jio subscriptions and provider licences.</p>
+    <pre id="copy"></pre>
+    <div class="dialogActions"><button id="closeAbout" class="primary">Close</button></div>
+  </dialog>
+
+  <!-- Download Dialog -->
+  <dialog id="dlDialog">
+    <h2 id="dlDlgTitle">Download Options</h2>
+    <div id="dlDlgBody"></div>
+    <div class="dialogActions" style="gap:10px">
+      <button id="dlDlgClose" type="button" class="iconBtn">Close</button>
+      <button id="dlDlgStart" type="button" class="primary" hidden>Start Download</button>
+    </div>
+  </dialog>
+
+  <!-- Unified Built-in Video Player -->
+  <dialog id="linkDialog">
+    <h2>Playback link</h2>
+    <p id="linkStatus" role="status"></p>
+    <input id="watchUrl" aria-label="Playback link" readonly>
+    <p>Keep VBX Live open. Use once on this PC within 60 seconds. A new link replaces the last one. Keep it private.</p>
+    <div class="dialogActions"><button id="closeWatch" class="iconBtn">Close</button><button id="copyWatch" class="primary">Copy link</button></div>
+  </dialog>
+  <section id="watch" hidden>
+    <video id="video" playsinline autoplay></video>
+    <div id="subtitlesLayer" aria-live="polite"></div>
+    <div id="volHud" class="volHud" hidden></div>
+
+    <div id="playerChrome">
+      <header class="playerTop">
+        <button id="back" class="ctrlBtn"><svg><use href="#i-back"/></svg>Back</button>
+        <div class="playerTitleWrap">
+          <strong id="playing"></strong>
+          <small id="playingSub"></small>
+        </div>
+        <div class="spacer"></div>
+        <span id="resBadge" class="resBadge" hidden></span>
+        <button id="copyPlayerLink" class="ctrlBtn" hidden title="Copy playback link">Copy link</button>
+        <button id="openChromeBtn" class="ctrlBtn" hidden title="Open in Chrome">Open in Chrome</button>
+        <button id="dlPlayerBtn" class="ctrlBtn" hidden title="Check download / Save for offline"><svg><use href="#i-download"/></svg><span>Download</span></button>
+        <button id="epListBtn" class="ctrlBtn" hidden>Episodes</button>
+        <button id="prevEp" class="ctrlBtn" hidden>Prev</button>
+        <button id="nextEp" class="ctrlBtn" hidden>Next</button>
+        <button id="returnLive" class="ctrlBtn amberBtn" hidden>Return to Live</button>
+      </header>
+
+      <div id="signal" hidden>
+        <div id="spinner" class="spinner" hidden></div>
+        <p id="notice" role="status"></p>
+        <div class="row" style="justify-content:center;margin-top:10px">
+          <button id="again" class="ctrlBtn amberBtn" hidden>Retry playback</button>
+          <button id="altFormat" class="ctrlBtn" hidden>Switch format</button>
+        </div>
+      </div>
+
+      <div id="autoNextBox" hidden>
+        <span id="autoNextLabel">Next episode starting…</span>
+        <button id="playNextNow" class="ctrlBtn amberBtn">Play now</button>
+        <button id="cancelAutoNext" class="ctrlBtn">Cancel</button>
+      </div>
+
+      <!-- In-Player Episode Switcher Drawer -->
+      <div id="epDrawer" class="trackPopover epPopover" hidden>
+        <div class="popoverHead">
+          <strong>Episodes</strong>
+          <button id="closeEpDrawer" class="ctrlBtn">Close</button>
+        </div>
+        <div id="epDrawerList" class="trackList"></div>
+      </div>
+
+      <!-- Audio & Subtitles Popover Menu -->
+      <div id="audioSubMenu" class="trackPopover" hidden>
+        <div class="popoverHead">
+          <strong>Audio &amp; Subtitles</strong>
+          <button id="closeAudioSub" class="ctrlBtn">Done</button>
+        </div>
+        <div class="trackCols">
+          <div>
+            <h4>Audio Language</h4>
+            <div id="audioTrackList" class="trackList"></div>
+          </div>
+          <div>
+            <h4>Subtitles</h4>
+            <div id="subTrackList" class="trackList"></div>
+            <div class="subStyleBox">
+              <label>Size
+                <select id="subSizeSel" class="ctrlSel" aria-label="Subtitle size">
+                  <option value="small">Small</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="large">Large</option>
+                </select>
+              </label>
+              <label>Background
+                <select id="subBgSel" class="ctrlSel" aria-label="Subtitle background">
+                  <option value="box" selected>Dark Box</option>
+                  <option value="outline">Text Outline</option>
+                </select>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="playerBottom">
+        <div class="seekRow" id="seekRow">
+          <span id="curTime">00:00</span>
+          <input id="seekBar" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek">
+          <span id="remTime">--:--</span>
+        </div>
+        <div class="ctrlRow">
+          <button id="playPause" class="ctrlBtn" title="Play/Pause (Space)"><svg><use href="#i-pause"/></svg></button>
+          <button id="rw10" class="ctrlBtn" title="Back 10s (Left)">-10s</button>
+          <button id="fw10" class="ctrlBtn" title="Forward 10s (Right)">+10s</button>
+          <button id="muteBtn" class="ctrlBtn" title="Mute (M)"><svg><use href="#i-vol"/></svg></button>
+          <input id="volSlider" type="range" min="0" max="1" step="0.02" value="1" aria-label="Volume">
+          <div class="spacer"></div>
+          <select id="speedSel" class="ctrlSel" aria-label="Playback speed">
+            <option value="0.75">0.75x</option>
+            <option value="1" selected>1x</option>
+            <option value="1.25">1.25x</option>
+            <option value="1.5">1.5x</option>
+            <option value="2">2x</option>
+          </select>
+          <select id="quality" class="ctrlSel" aria-label="Video quality"></select>
+          <button id="audioSubBtn" class="ctrlBtn" title="Audio &amp; Subtitles">
+            <svg><use href="#i-subs"/></svg>
+            <span id="audioSubLabel">Audio &amp; Subtitles</span>
+          </button>
+          <button id="pip" class="ctrlBtn" title="Picture-in-Picture">PiP</button>
+          <button id="full" class="ctrlBtn" title="Fullscreen (F)"><svg><use href="#i-full"/></svg></button>
+        </div>
+      </footer>
+    </div>
+  </section>
+
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

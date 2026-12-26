@@ -1,0 +1,14 @@
+{
+  "name": "vbx-live",
+  "version": "2.3.1",
+  "description": "VBX Live 2.3.1 — Independent Windows Live TV & OTT Desktop Application",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node src/desktop.mjs",
+    "test": "node --test --test-isolation=none tests/*.test.mjs"
+  }
+}
